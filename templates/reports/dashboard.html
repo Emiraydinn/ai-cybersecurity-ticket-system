@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Raporlar ve Dashboard</h1>
+
+    <h2>Genel İstatistikler</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>Toplam Olay</h3>
+            <p style="font-size:28px;">{{ total_tickets }}</p>
+        </div>
+
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>Açık Olay</h3>
+            <p style="font-size:28px;">{{ open_tickets }}</p>
+        </div>
+
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>Çözülen Olay</h3>
+            <p style="font-size:28px;">{{ resolved_tickets }}</p>
+        </div>
+
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>Kapatılan Olay</h3>
+            <p style="font-size:28px;">{{ closed_tickets }}</p>
+        </div>
+
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>Kritik Olay</h3>
+            <p style="font-size:28px;">{{ critical_tickets }}</p>
+        </div>
+
+        <div style="background:#f3f4f6; padding:16px; border-radius:8px;">
+            <h3>AI Uyum Oranı</h3>
+            <p style="font-size:28px;">%{{ ai_match_rate }}</p>
+            <small>{{ ai_match_count }} / {{ manual_decision_count }} manuel karar ile uyumlu</small>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>Duruma Göre Dağılım</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>Durum</th>
+            <th>Olay Sayısı</th>
+        </tr>
+        {% for status, count in status_distribution.items %}
+            <tr>
+                <td>{{ status }}</td>
+                <td>{{ count }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Ciddiyete Göre Dağılım</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>Ciddiyet</th>
+            <th>Olay Sayısı</th>
+        </tr>
+        {% for severity, count in severity_distribution.items %}
+            <tr>
+                <td>{{ severity }}</td>
+                <td>{{ count }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Kategoriye Göre Dağılım</h2>
+    {% if category_distribution %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Kategori</th>
+                <th>Olay Sayısı</th>
+            </tr>
+            {% for category, count in category_distribution.items %}
+                <tr>
+                    <td>{{ category }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Henüz kategori atanmış olay yok.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>AI Destekli Siber Güvenlik Olay Bildirim Sistemi</h1>
+
+    <p>
+        Bu sistem, kullanıcıların siber güvenlik olaylarını bildirmesini,
+        olayların AI destekli olarak analiz edilmesini ve yetkili personel tarafından
+        değerlendirilmesini sağlar.
+    </p>
+
+    <p>
+        AI modülü olay açıklamasını inceleyerek olay ciddiyeti ve müdahale ekibi önerisi üretir.
+        Bu öneri nihai karar değildir; yetkili personel manuel karar verebilir.
+    </p>
+
+    <a class="btn" href="/tickets/create/">Yeni Olay Bildir</a>
+    <a class="btn" href="/tickets/">Olayları Gör</a>
+</div>
+{% endblock %}

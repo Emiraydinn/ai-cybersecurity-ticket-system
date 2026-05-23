@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Siber Güvenlik Olay Bildirim Sistemi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 16px 32px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 16px;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 32px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            max-width: 900px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 12px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Siber Güvenlik Olay Bildirim Sistemi</h2>
+        <nav>
+    <a href="/">Ana Sayfa</a>
+
+    {% if user.is_authenticated %}
+        <a href="/tickets/">Olaylar</a>
+        <a href="/tickets/create/">Olay Bildir</a>
+        <a href="/accounts/profile/">Profilim</a>
+        <a href="/reports/">Raporlar</a>
+        <a href="/admin/">Admin</a>
+
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none; border:none; color:white; cursor:pointer;">
+                Çıkış Yap
+            </button>
+        </form>
+    {% else %}
+        <a href="/accounts/login/">Giriş Yap</a>
+        <a href="/accounts/register/">Kayıt Ol</a>
+    {% endif %}
+</nav>
+    </header>
+
+    <main>
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                background: #e5e7eb;
+                padding: 12px 16px;
+                margin-bottom: 16px;
+                border-radius: 8px;
+                border-left: 5px solid #2563eb;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+</body>
+</html>

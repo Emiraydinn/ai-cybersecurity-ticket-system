@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Yeni Siber Güvenlik Olayı Bildir</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p>
+            {{ form.title.label_tag }}<br>
+            {{ form.title }}
+        </p>
+
+        <p>
+            {{ form.description.label_tag }}<br>
+            {{ form.description }}
+        </p>
+
+        <button class="btn" type="submit">Olayı Bildir</button>
+    </form>
+</div>
+{% endblock %}

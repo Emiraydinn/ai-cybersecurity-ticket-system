@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Profilim</h1>
+
+    <p><strong>Kullanıcı adı:</strong> {{ request.user.username }}</p>
+    <p><strong>E-posta:</strong> {{ request.user.email|default:"Belirtilmedi" }}</p>
+
+    {% if request.user.profile %}
+        <p><strong>Rol:</strong> {{ request.user.profile.get_role_display }}</p>
+        <p><strong>Ekip:</strong> {{ request.user.profile.team|default:"Atanmamış" }}</p>
+    {% endif %}
+</div>
+{% endblock %}

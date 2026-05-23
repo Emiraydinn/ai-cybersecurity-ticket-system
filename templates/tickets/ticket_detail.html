@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ ticket.title }}</h1>
+
+    <p><strong>Açıklama:</strong></p>
+    <p>{{ ticket.description }}</p>
+
+    <hr>
+
+    <h2>AI Analiz Sonucu</h2>
+    <p><strong>Özet:</strong> {{ ticket.ai_summary }}</p>
+    <p><strong>Önerilen Kategori:</strong> {{ ticket.ai_suggested_category }}</p>
+    <p><strong>Önerilen Ciddiyet:</strong> {{ ticket.ai_suggested_severity }}</p>
+    <p><strong>Önerilen Müdahale Ekibi:</strong> {{ ticket.ai_suggested_team }}</p>
+    <p><strong>Önerilen Aksiyon:</strong> {{ ticket.ai_suggested_action }}</p>
+    <p><strong>Güven Skoru:</strong> {{ ticket.ai_confidence }}</p>
+
+    <hr>
+
+    <h2>Mevcut Durum</h2>
+    <p><strong>Durum:</strong> {{ ticket.get_status_display }}</p>
+    <p><strong>Sistem Ciddiyeti:</strong> {{ ticket.get_severity_display }}</p>
+    <p><strong>Manuel Kategori:</strong> {{ ticket.manual_category|default:"Henüz seçilmedi" }}</p>
+    <p><strong>Manuel Ciddiyet:</strong> {{ ticket.manual_severity|default:"Henüz seçilmedi" }}</p>
+    <p><strong>Manuel Ekip:</strong> {{ ticket.manual_team|default:"Henüz seçilmedi" }}</p>
+
+    {% if is_staff_or_admin %}
+        <hr>
+        <h2>Yetkili Personel Güncellemesi</h2>
+
+        <form method="post" action="{% url 'ticket_staff_update' ticket.id %}">
+            {% csrf_token %}
+            {{ staff_form.as_p }}
+            <button class="btn" type="submit">Güncelle</button>
+        </form>
+    {% endif %}
+
+    <hr>
+
+    <h2>Yorumlar</h2>
+    {% for comment in ticket.comments.all %}
+        <p>
+            <strong>{{ comment.author.username }}:</strong>
+            {{ comment.comment }}
+            <br>
+            <small>{{ comment.created_at }}</small>
+        </p>
+    {% empty %}
+        <p>Henüz yorum yok.</p>
+    {% endfor %}
+
+    <h3>Yorum Ekle</h3>
+    <form method="post" action="{% url 'ticket_comment_create' ticket.id %}">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button class="btn" type="submit">Yorum Ekle</button>
+    </form>
+</div>
+{% endblock %}
